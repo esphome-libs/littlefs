@@ -8,7 +8,7 @@ microcontrollers. ESPHome's `littlefs` filesystem component uses it.
 Based on upstream v2.11.3, with:
 
 - **PlatformIO manifest**: `library.json` builds only `lfs.c` and `lfs_util.c`. Without it, PlatformIO and ESPHome's
-  library builder also compile `bd/`, `runners/` and `benches/`, which need POSIX and have their own `main()`.
+  library builder would also compile `bd/`, `runners/` and `benches/`, which need POSIX and have their own `main()`.
 
 The filesystem sources are unchanged. Later upstream releases are taken as they are needed.
 
