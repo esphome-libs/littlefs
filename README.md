@@ -1,3 +1,30 @@
+# littlefs
+
+ESPHome's fork of [littlefs](https://github.com/littlefs-project/littlefs), a little fail-safe filesystem designed for
+microcontrollers. ESPHome's `littlefs` filesystem component uses it.
+
+## Changes from upstream
+
+Based on upstream v2.11.3, with:
+
+- **PlatformIO manifest**: `library.json` builds only `lfs.c` and `lfs_util.c`. Without it, PlatformIO and ESPHome's
+  library builder also compile `bd/`, `runners/` and `benches/`, which need POSIX and have their own `main()`.
+
+The filesystem sources are unchanged. Later upstream releases are taken as they are needed.
+
+## Usage
+
+Add to `platformio.ini`, replacing `<tag>` with a tag of this repository, such as `v2.11.3-esphome.2`:
+
+```ini
+lib_deps =
+    https://github.com/esphome-libs/littlefs.git#<tag>
+```
+
+Tags are named `v<upstream version>-esphome.<n>`.
+
+The upstream README follows.
+
 ## littlefs
 
 A little fail-safe filesystem designed for microcontrollers.
